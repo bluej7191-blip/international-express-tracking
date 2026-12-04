@@ -47,13 +47,19 @@ main {
 
 h2, h3 { color: #102c50; }
 
-input, select {
+input, select, textarea {
   width: 100%;
   padding: 14px;
   margin: 9px 0;
   border: 1px solid #ccd5df;
   border-radius: 7px;
   font-size: 15px;
+  font-family: Arial, sans-serif;
+}
+
+textarea {
+  min-height: 90px;
+  resize: vertical;
 }
 
 button {
@@ -113,7 +119,18 @@ button:disabled { opacity: 0.6; }
   font-size: 13px;
 }
 
-/* TRACKING TIMELINE */
+.details-box {
+  background: #f5f8fc;
+  padding: 15px;
+  border-radius: 8px;
+  margin-top: 15px;
+  overflow-wrap: anywhere;
+}
+
+.details-box p {
+  margin: 12px 0;
+  line-height: 1.5;
+}
 
 .timeline-section {
   margin-top: 28px;
@@ -170,6 +187,12 @@ button:disabled { opacity: 0.6; }
 .timeline-empty {
   color: #68788b;
   font-size: 14px;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #e1e6ed;
+  margin: 25px 0;
 }
 
 footer {
@@ -297,21 +320,56 @@ ADMIN SIGN IN
 
 <p>You are signed in as administrator.</p>
 
+
+<!-- REGISTER SHIPMENT -->
+
 <h3>Register New Shipment</h3>
+
+<p class="small">
+Enter the customer's information and shipment details.
+</p>
 
 <form id="createShipment">
 
 <input
+  id="customerName"
+  placeholder="Customer's full name"
+  required
+>
+
+<input
+  id="customerEmail"
+  type="email"
+  placeholder="Customer's email address"
+  required
+>
+
+<input
+  id="customerPhone"
+  type="tel"
+  placeholder="Customer's phone number"
+  required
+>
+
+<textarea
+  id="deliveryAddress"
+  placeholder="Customer's full delivery address"
+  required
+></textarea>
+
+<hr>
+
+<input
   id="origin"
   value="United Kingdom"
-  placeholder="Origin"
+  placeholder="Shipment origin"
   required
 >
 
 <input
   id="destination"
   value="South Africa"
-  placeholder="Destination"
+  placeholder="Shipment destination"
   required
 >
 
@@ -322,6 +380,63 @@ CREATE SHIPMENT
 </form>
 
 <div id="createdMessage" class="message" hidden></div>
+
+
+<!-- FIND CUSTOMER DETAILS -->
+
+<hr>
+
+<h3>Find Customer Details</h3>
+
+<p class="small">
+Enter a tracking number to view its saved customer information.
+</p>
+
+<form id="customerSearchForm">
+
+<input
+  id="customerSearchId"
+  placeholder="Enter shipment tracking ID"
+  required
+>
+
+<button type="submit" id="customerSearchButton">
+SEARCH CUSTOMER
+</button>
+
+</form>
+
+<div id="customerSearchMessage" class="message" hidden></div>
+
+<div id="customerDetails" class="details-box" hidden>
+
+<h3>Customer Information</h3>
+
+<p><strong>Tracking ID:</strong>
+<span id="detailTracking"></span></p>
+
+<p><strong>Full name:</strong>
+<span id="detailName"></span></p>
+
+<p><strong>Email:</strong>
+<span id="detailEmail"></span></p>
+
+<p><strong>Phone:</strong>
+<span id="detailPhone"></span></p>
+
+<p><strong>Delivery address:</strong>
+<span id="detailAddress"></span></p>
+
+<p><strong>Origin:</strong>
+<span id="detailOrigin"></span></p>
+
+<p><strong>Destination:</strong>
+<span id="detailDestination"></span></p>
+
+</div>
+
+
+<!-- UPDATE SHIPMENT -->
 
 <hr>
 
@@ -400,14 +515,17 @@ const db = window.supabase.createClient(
 // ==================================
 
 function showMessage(id, message, type) {
+
   const element = document.getElementById(id);
 
   element.hidden = false;
   element.textContent = message;
   element.className = "message " + type;
+
 }
 
 function formatDate(date) {
+
   if (!date) return "Not available";
 
   const parsed = new Date(date);
@@ -415,16 +533,18 @@ function formatDate(date) {
   if (isNaN(parsed.getTime())) return "Not available";
 
   return parsed.toLocaleString();
+
 }
 
 
 // ==================================
-// TRACKING HISTORY DISPLAY
+// TRACKING HISTORY
 // ==================================
 
 async function loadTrackingHistory(trackingNumber) {
 
-  const timeline = document.getElementById("timeline");
+  const timeline =
+    document.getElementById("timeline");
 
   timeline.replaceChildren();
 
@@ -456,6 +576,7 @@ async function loadTrackingHistory(trackingNumber) {
 
       timeline.appendChild(empty);
       return;
+
     }
 
     data.forEach(function(item) {
@@ -515,11 +636,15 @@ document.getElementById("trackingForm")
 
   event.preventDefault();
 
-  const id = document.getElementById("trackingId")
+  const id =
+    document.getElementById("trackingId")
     .value.trim();
 
-  const result = document.getElementById("result");
-  const button = document.getElementById("trackButton");
+  const result =
+    document.getElementById("result");
+
+  const button =
+    document.getElementById("trackButton");
 
   result.style.display = "block";
 
@@ -554,6 +679,7 @@ document.getElementById("trackingForm")
         "Tracking number not found.";
 
       return;
+
     }
 
     document.getElementById("number").textContent =
@@ -607,7 +733,8 @@ async function checkLogin() {
 
   try {
 
-    const { data, error } = await db.auth.getSession();
+    const { data, error } =
+      await db.auth.getSession();
 
     if (error) throw error;
 
@@ -635,7 +762,8 @@ loginForm.addEventListener("submit", async function(event) {
 
   event.preventDefault();
 
-  const button = document.getElementById("loginButton");
+  const button =
+    document.getElementById("loginButton");
 
   const email =
     document.getElementById("adminEmail").value.trim();
@@ -688,7 +816,7 @@ loginForm.addEventListener("submit", async function(event) {
 
 
 // ==================================
-// CREATE SHIPMENT
+// CREATE SHIPMENT WITH CUSTOMER DETAILS
 // ==================================
 
 document.getElementById("createShipment")
@@ -696,7 +824,8 @@ document.getElementById("createShipment")
 
   event.preventDefault();
 
-  const button = document.getElementById("createButton");
+  const button =
+    document.getElementById("createButton");
 
   button.disabled = true;
   button.textContent = "CREATING...";
@@ -712,12 +841,31 @@ document.getElementById("createShipment")
       throw new Error("Please sign in first.");
     }
 
+    const shipment = {
+
+      customer_name:
+        document.getElementById("customerName").value.trim(),
+
+      customer_email:
+        document.getElementById("customerEmail").value.trim(),
+
+      customer_phone:
+        document.getElementById("customerPhone").value.trim(),
+
+      delivery_address:
+        document.getElementById("deliveryAddress").value.trim(),
+
+      origin:
+        document.getElementById("origin").value.trim(),
+
+      destination:
+        document.getElementById("destination").value.trim()
+
+    };
+
     const { data, error } = await db
       .from("shipments")
-      .insert({
-        origin: document.getElementById("origin").value.trim(),
-        destination: document.getElementById("destination").value.trim()
-      })
+      .insert(shipment)
       .select("tracking_number")
       .single();
 
@@ -726,9 +874,18 @@ document.getElementById("createShipment")
     showMessage(
       "createdMessage",
       "Shipment created successfully. Tracking ID: " +
-      data.tracking_number,
+      data.tracking_number +
+      ". Customer details saved.",
       "success"
     );
+
+    document.getElementById("createShipment").reset();
+
+    document.getElementById("origin").value =
+      "United Kingdom";
+
+    document.getElementById("destination").value =
+      "South Africa";
 
   } catch (error) {
 
@@ -751,6 +908,105 @@ document.getElementById("createShipment")
 
 
 // ==================================
+// SEARCH CUSTOMER DETAILS
+// ADMINISTRATOR ONLY
+// ==================================
+
+document.getElementById("customerSearchForm")
+.addEventListener("submit", async function(event) {
+
+  event.preventDefault();
+
+  const button =
+    document.getElementById("customerSearchButton");
+
+  const tracking =
+    document.getElementById("customerSearchId")
+    .value.trim();
+
+  const details =
+    document.getElementById("customerDetails");
+
+  button.disabled = true;
+  button.textContent = "SEARCHING...";
+
+  details.hidden = true;
+
+  try {
+
+    const { data: sessionData, error: sessionError } =
+      await db.auth.getSession();
+
+    if (sessionError) throw sessionError;
+
+    if (!sessionData.session) {
+      throw new Error("Administrator login required.");
+    }
+
+    const { data, error } = await db
+      .from("shipments")
+      .select(
+        "tracking_number, customer_name, customer_email, customer_phone, delivery_address, origin, destination"
+      )
+      .eq("tracking_number", tracking)
+      .maybeSingle();
+
+    if (error) throw error;
+
+    if (!data) {
+      throw new Error("Shipment or customer details not found.");
+    }
+
+    document.getElementById("detailTracking").textContent =
+      data.tracking_number || "Not available";
+
+    document.getElementById("detailName").textContent =
+      data.customer_name || "Not provided";
+
+    document.getElementById("detailEmail").textContent =
+      data.customer_email || "Not provided";
+
+    document.getElementById("detailPhone").textContent =
+      data.customer_phone || "Not provided";
+
+    document.getElementById("detailAddress").textContent =
+      data.delivery_address || "Not provided";
+
+    document.getElementById("detailOrigin").textContent =
+      data.origin || "Not available";
+
+    document.getElementById("detailDestination").textContent =
+      data.destination || "Not available";
+
+    details.hidden = false;
+
+    showMessage(
+      "customerSearchMessage",
+      "Customer information found.",
+      "success"
+    );
+
+  } catch (error) {
+
+    console.error("Customer search error:", error);
+
+    showMessage(
+      "customerSearchMessage",
+      error.message || "Unable to find customer details.",
+      "error"
+    );
+
+  } finally {
+
+    button.disabled = false;
+    button.textContent = "SEARCH CUSTOMER";
+
+  }
+
+});
+
+
+// ==================================
 // UPDATE SHIPMENT
 // ==================================
 
@@ -759,7 +1015,8 @@ document.getElementById("updateShipment")
 
   event.preventDefault();
 
-  const button = document.getElementById("updateButton");
+  const button =
+    document.getElementById("updateButton");
 
   button.disabled = true;
   button.textContent = "UPDATING...";
@@ -854,6 +1111,8 @@ document.getElementById("adminLogout")
   dashboard.hidden = true;
   loginForm.hidden = false;
 
+  document.getElementById("customerDetails").hidden = true;
+
   showMessage(
     "adminMessage",
     "You have signed out successfully.",
@@ -875,6 +1134,10 @@ db.auth.onAuthStateChange(function(event, session) {
 
   dashboard.hidden = !loggedIn;
   loginForm.hidden = loggedIn;
+
+  if (!loggedIn) {
+    document.getElementById("customerDetails").hidden = true;
+  }
 
 });
 
