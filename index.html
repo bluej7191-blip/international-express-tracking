@@ -221,46 +221,141 @@ footer {
 const SUPABASE_URL = "https://rqgntklmtomepbzlnhgd.supabase.co/rest/v1/";
 const SUPABASE_KEY = "sb_publishable_U8RqXeByClpV6-afbMDl9A_foZW9arP";
 
-const supabaseClient = window.supabase.createClient(
+const db = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
 
+// CUSTOMER TRACKING
 document.getElementById("trackingForm")
-.addEventListener("submit", async function(event) {
-  event.preventDefault();
+.addEventListener("submit", async (e) => {
+  e.preventDefault();
 
   const id = document.getElementById("trackingId").value.trim();
   const result = document.getElementById("result");
   const status = document.getElementById("status");
 
   result.style.display = "block";
-  status.textContent = "Searching for shipment...";
+  status.textContent = "Searching...";
 
-  try {
-    const { data, error } = await supabaseClient.rpc(
-      "track_shipment",
-      { p_tracking_number: id }
-    );
+  const { data, error } = await db.rpc("track_shipment", {
+    p_tracking_number: id
+  });
 
-    if (error) throw error;
+  document.getElementById("number").textContent = id;
 
-    if (!data) {
-      status.textContent = "Tracking number not found.";
-      document.getElementById("number").textContent = id;
-      return;
-    }
-
-    document.getElementById("number").textContent =
-      data.tracking_number;
-
-    status.textContent = "Status: " + data.status;
-
-  } catch (error) {
-    status.textContent =
-      "Unable to retrieve tracking information. Please try again.";
-    console.error(error);
+  if (error || !data) {
+    status.textContent = "Shipment not found.";
+    return;
   }
+
+  status.textContent = "Status: " + data.status;
+});
+
+// ADMIN LOGIN
+const loginForm = document.getElementById("adminLogin");
+const dashboard = document.getElementById("adminDashboard");
+const adminMessage = document.getElementById("adminMessage");
+
+async function checkLogin() {
+  const { data } = await db.auth.getSession();
+  const loggedIn = !!data.session;
+
+  dashboard.hidden = !loggedIn;
+  loginForm.hidden = loggedIn;
+}
+
+loginForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const email = document.getElementById("adminEmail").value;
+  const password = document.getElementById("adminPassword").value;
+
+  const { error } = await db.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    adminMessage.textContent = "Login failed. Check your details.";
+  } else {
+    adminMessage.textContent = "Administrator signed in.";
+    checkLogin();
+  }
+});
+
+// CREATE SHIPMENT
+document.getElementById("createShipment")
+.addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const { data: sessionData } = await db.auth.getSession();
+
+  if (!sessionData.session) {
+    return;
+  }
+
+  const { data, error } = await db
+    .from("shipments")
+    .insert({
+      origin: document.getElementById("origin").value,
+      destination: document.getElementById("destination").value
+    })
+    .select("tracking_number")
+    .single();
+
+  const message = document.getElementById("createdMessage");
+
+  if (error) {
+    message.textContent = "Could not create shipment.";
+  } else {
+    message.textContent =
+      "Shipment created. Tracking ID: " + data.tracking_number;
+  }
+});
+
+// UPDATE SHIPMENT
+document.getElementById("updateShipment")
+.addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const tracking = document.getElementById("updateTracking").value.trim();
+
+  const { data: sessionData } = await db.auth.getSession();
+
+  if (!sessionData.session) {
+    return;
+  }
+
+  const { data, error } = await db
+    .from("shipments")
+    .update({
+      status: document.getElementById("newStatus").value,
+      current_location: document.getElementById("newLocation").value
+    })
+    .eq("tracking_number", tracking)
+    .select("tracking_number");
+
+  const message = document.getElementById("updateMessage");
+
+  if (error) {
+    message.textContent = "Update failed.";
+  } else if (!data || data.length === 0) {
+    message.textContent = "Tracking ID not found.";
+  } else {
+    message.textContent = "Shipment updated successfully.";
+  }
+});
+
+// SIGN OUT
+document.getElementById("adminLogout")
+.addEventListener("click", async () => {
+  await db.auth.signOut();
+  adminMessage.textContent = "You have signed out.";
+  checkLogin();
+});
+
+checkLogin();
 
 });
 </script>
