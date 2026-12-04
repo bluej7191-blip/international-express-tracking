@@ -149,6 +149,68 @@ footer {
   </div>
 </main>
 
+<section class="panel" style="margin-top:25px">
+  <h2>Administrator Login</h2>
+
+  <form id="adminLogin">
+    <input id="adminEmail" type="email"
+      placeholder="Administrator email" required>
+    <input id="adminPassword" type="password"
+      placeholder="Password" required>
+    <button type="submit">ADMIN SIGN IN</button>
+  </form>
+
+  <div id="adminDashboard" hidden>
+    <h2>Shipment Management</h2>
+    <p>Administrator dashboard</p>
+
+    <h3>Register New Shipment</h3>
+    <form id="createShipment">
+      <input id="origin" value="United Kingdom"
+        placeholder="Origin" required>
+      <input id="destination" value="South Africa"
+        placeholder="Destination" required>
+      <button type="submit">CREATE SHIPMENT</button>
+    </form>
+
+    <p id="createdMessage"></p>
+
+    <hr>
+
+    <h3>Update Shipment</h3>
+    <form id="updateShipment">
+      <input id="updateTracking"
+        placeholder="Tracking ID" required>
+
+      <select id="newStatus"
+        style="width:100%;padding:14px;margin:10px 0">
+        <option>Shipment registered</option>
+        <option>Collected</option>
+        <option>In transit</option>
+        <option>At customs</option>
+        <option>Out for delivery</option>
+        <option>Delivered</option>
+        <option>Delayed</option>
+      </select>
+
+      <input id="newLocation"
+        placeholder="Verified current location">
+
+      <button type="submit">UPDATE SHIPMENT</button>
+    </form>
+
+    <p id="updateMessage"></p>
+
+    <button type="button" id="adminLogout"
+      style="background:#102c50;color:white;margin-top:15px">
+      SIGN OUT
+    </button>
+  </div>
+
+  <p id="adminMessage"></p>
+</section>
+  
+
 <footer>
   © 2026 International Express. All rights reserved.
 </footer>
