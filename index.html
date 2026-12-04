@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>International Express | Tracking</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f6fa;
+  color: #17243a;
+}
+
+header {
+  background: #102c50;
+  color: white;
+  padding: 30px 15px;
+  text-align: center;
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: bold;
+}
+
+main {
+  max-width: 600px;
+  margin: 35px auto;
+  padding: 15px;
+}
+
+.panel {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px #0001;
+}
+
+h2 { color: #102c50; }
+
+input {
+  width: 100%;
+  padding: 15px;
+  margin: 12px 0;
+  border: 1px solid #ccc;
+  border-radius: 7px;
+  font-size: 16px;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  background: #e4a629;
+  color: #102c50;
+  border: none;
+  border-radius: 7px;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.result {
+  display: none;
+  margin-top: 25px;
+  border-top: 1px solid #ddd;
+  padding-top: 20px;
+}
+
+.status {
+  background: #fff3d7;
+  padding: 13px;
+  border-radius: 7px;
+  color: #78510a;
+  font-weight: bold;
+}
+
+.note {
+  font-size: 13px;
+  color: #68788b;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  font-size: 13px;
+  color: #718096;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">INTERNATIONAL EXPRESS</div>
+  <p>Reliable Shipment Tracking</p>
+  <p>United Kingdom → South Africa</p>
+</header>
+
+<main>
+  <div class="panel">
+
+    <h2>Track Your Shipment</h2>
+
+    <p>Enter your tracking number below.</p>
+
+    <form id="trackingForm">
+      <input
+        id="trackingId"
+        placeholder="Enter tracking ID"
+        required
+      >
+
+      <button type="submit">
+        TRACK SHIPMENT
+      </button>
+    </form>
+
+    <div class="result" id="result">
+
+      <h2>Shipment Information</h2>
+
+      <p>
+        <strong>Tracking ID:</strong>
+        <span id="number"></span>
+      </p>
+
+      <p>
+        <strong>Route:</strong>
+        United Kingdom → South Africa
+      </p>
+
+      <p class="status" id="status"></p>
+
+      <p>✓ Tracking reference entered</p>
+
+      <p class="note">
+        This is a demonstration tracking page.
+        It does not confirm collection, dispatch,
+        delivery or a real parcel location.
+        Live tracking will require a secure shipment
+        database and authorised location updates.
+      </p>
+
+    </div>
+  </div>
+</main>
+
+<footer>
+  © 2026 International Express. All rights reserved.
+</footer>
+
+<script>
+document.getElementById("trackingForm")
+.addEventListener("submit", function(event) {
+
+  event.preventDefault();
+
+  const id = document.getElementById("trackingId")
+    .value.trim();
+
+  document.getElementById("result").style.display = "block";
+
+  document.getElementById("number").textContent = id;
+
+  document.getElementById("status").textContent =
+    id === "UKSA-2026-847291"
+    ? "DEMO RECORD — NOT A LIVE SHIPMENT"
+    : "Tracking record not found. Please check your ID.";
+
+});
+</script>
+
+</body>
+</html>
