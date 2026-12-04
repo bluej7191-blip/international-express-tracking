@@ -4,7 +4,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>International Express | Shipment Tracking</title>
 
 <style>
@@ -24,11 +23,7 @@ header {
   padding: 30px 15px;
 }
 
-.logo {
-  font-size: 26px;
-  font-weight: bold;
-}
-
+.logo { font-size: 26px; font-weight: bold; }
 header p { color: #dce8f5; }
 
 main {
@@ -57,10 +52,7 @@ input, select, textarea {
   font-family: Arial, sans-serif;
 }
 
-textarea {
-  min-height: 90px;
-  resize: vertical;
-}
+textarea { min-height: 90px; resize: vertical; }
 
 button {
   width: 100%;
@@ -89,15 +81,8 @@ button:disabled { opacity: 0.6; }
   overflow-wrap: anywhere;
 }
 
-.success {
-  background: #e5f6eb;
-  color: #176b37;
-}
-
-.error {
-  background: #ffe9e9;
-  color: #a32626;
-}
+.success { background: #e5f6eb; color: #176b37; }
+.error { background: #ffe9e9; color: #a32626; }
 
 .status {
   background: #fff3d7;
@@ -114,10 +99,7 @@ button:disabled { opacity: 0.6; }
   padding-top: 18px;
 }
 
-.small {
-  color: #68788b;
-  font-size: 13px;
-}
+.small { color: #68788b; font-size: 13px; }
 
 .details-box {
   background: #f5f8fc;
@@ -127,10 +109,7 @@ button:disabled { opacity: 0.6; }
   overflow-wrap: anywhere;
 }
 
-.details-box p {
-  margin: 12px 0;
-  line-height: 1.5;
-}
+.details-box p { margin: 12px 0; line-height: 1.5; }
 
 .timeline-section {
   margin-top: 28px;
@@ -138,10 +117,7 @@ button:disabled { opacity: 0.6; }
   border-top: 1px solid #e1e6ed;
 }
 
-.timeline {
-  margin-top: 20px;
-  padding-left: 8px;
-}
+.timeline { margin-top: 20px; padding-left: 8px; }
 
 .timeline-item {
   position: relative;
@@ -218,21 +194,11 @@ footer {
 <section class="panel">
 
 <h2>Track Your Shipment</h2>
-
 <p>Enter your shipment tracking number.</p>
 
 <form id="trackingForm">
-
-<input
-  id="trackingId"
-  placeholder="Enter tracking ID"
-  required
->
-
-<button type="submit" id="trackButton">
-TRACK SHIPMENT
-</button>
-
+  <input id="trackingId" placeholder="Enter tracking ID" required>
+  <button type="submit" id="trackButton">TRACK SHIPMENT</button>
 </form>
 
 <div class="result" id="result">
@@ -256,6 +222,26 @@ TRACK SHIPMENT
 <p><strong>Last update:</strong>
 <span id="updatedResult"></span></p>
 
+<!-- CUSTOMER DETAILS SHOWN AFTER TRACKING -->
+
+<div class="details-box" id="publicCustomerDetails" hidden>
+
+<h3>Customer Information</h3>
+
+<p><strong>Full name:</strong>
+<span id="publicName"></span></p>
+
+<p><strong>Email address:</strong>
+<span id="publicEmail"></span></p>
+
+<p><strong>Phone number:</strong>
+<span id="publicPhone"></span></p>
+
+<p><strong>Delivery address:</strong>
+<span id="publicAddress"></span></p>
+
+</div>
+
 <div class="timeline-section">
 
 <h3>Shipment Tracking History</h3>
@@ -271,9 +257,7 @@ Enter your tracking number to view shipment history.
 </div>
 
 </div>
-
 </div>
-
 </section>
 
 
@@ -285,26 +269,15 @@ Enter your tracking number to view shipment history.
 
 <form id="adminLogin">
 
-<input
-  id="adminEmail"
-  type="email"
-  placeholder="Administrator email"
-  autocomplete="username"
-  required
->
+<input id="adminEmail" type="email"
+placeholder="Administrator email"
+autocomplete="username" required>
 
-<input
-  id="adminPassword"
-  type="password"
-  placeholder="Administrator password"
-  autocomplete="current-password"
-  required
->
+<input id="adminPassword" type="password"
+placeholder="Administrator password"
+autocomplete="current-password" required>
 
-<button type="submit" id="loginButton">
-ADMIN SIGN IN
-</button>
-
+<button type="submit" id="loginButton">ADMIN SIGN IN</button>
 </form>
 
 <div id="adminMessage" class="message" hidden></div>
@@ -317,9 +290,7 @@ ADMIN SIGN IN
 <hr>
 
 <h2>Shipment Management</h2>
-
 <p>You are signed in as administrator.</p>
-
 
 <!-- REGISTER SHIPMENT -->
 
@@ -331,52 +302,27 @@ Enter the customer's information and shipment details.
 
 <form id="createShipment">
 
-<input
-  id="customerName"
-  placeholder="Customer's full name"
-  required
->
+<input id="customerName"
+placeholder="Customer's full name" required>
 
-<input
-  id="customerEmail"
-  type="email"
-  placeholder="Customer's email address"
-  required
->
+<input id="customerEmail" type="email"
+placeholder="Customer's email address" required>
 
-<input
-  id="customerPhone"
-  type="tel"
-  placeholder="Customer's phone number"
-  required
->
+<input id="customerPhone" type="tel"
+placeholder="Customer's phone number" required>
 
-<textarea
-  id="deliveryAddress"
-  placeholder="Customer's full delivery address"
-  required
-></textarea>
+<textarea id="deliveryAddress"
+placeholder="Customer's full delivery address" required></textarea>
 
 <hr>
 
-<input
-  id="origin"
-  value="United Kingdom"
-  placeholder="Shipment origin"
-  required
->
+<input id="origin" value="United Kingdom"
+placeholder="Shipment origin" required>
 
-<input
-  id="destination"
-  value="South Africa"
-  placeholder="Shipment destination"
-  required
->
+<input id="destination" value="South Africa"
+placeholder="Shipment destination" required>
 
-<button type="submit" id="createButton">
-CREATE SHIPMENT
-</button>
-
+<button type="submit" id="createButton">CREATE SHIPMENT</button>
 </form>
 
 <div id="createdMessage" class="message" hidden></div>
@@ -393,17 +339,12 @@ Enter a tracking number to view its saved customer information.
 </p>
 
 <form id="customerSearchForm">
-
-<input
-  id="customerSearchId"
-  placeholder="Enter shipment tracking ID"
-  required
->
+<input id="customerSearchId"
+placeholder="Enter shipment tracking ID" required>
 
 <button type="submit" id="customerSearchButton">
 SEARCH CUSTOMER
 </button>
-
 </form>
 
 <div id="customerSearchMessage" class="message" hidden></div>
@@ -444,11 +385,8 @@ SEARCH CUSTOMER
 
 <form id="updateShipment">
 
-<input
-  id="updateTracking"
-  placeholder="Enter tracking ID"
-  required
->
+<input id="updateTracking"
+placeholder="Enter tracking ID" required>
 
 <select id="newStatus">
 <option>Shipment registered</option>
@@ -460,10 +398,8 @@ SEARCH CUSTOMER
 <option>Delayed</option>
 </select>
 
-<input
-  id="newLocation"
-  placeholder="Verified current location"
->
+<input id="newLocation"
+placeholder="Verified current location">
 
 <button type="submit" id="updateButton">
 UPDATE SHIPMENT
@@ -478,9 +414,7 @@ SIGN OUT
 </button>
 
 </div>
-
 </section>
-
 </main>
 
 <footer>
@@ -515,17 +449,13 @@ const db = window.supabase.createClient(
 // ==================================
 
 function showMessage(id, message, type) {
-
   const element = document.getElementById(id);
-
   element.hidden = false;
   element.textContent = message;
   element.className = "message " + type;
-
 }
 
 function formatDate(date) {
-
   if (!date) return "Not available";
 
   const parsed = new Date(date);
@@ -533,7 +463,6 @@ function formatDate(date) {
   if (isNaN(parsed.getTime())) return "Not available";
 
   return parsed.toLocaleString();
-
 }
 
 
@@ -543,24 +472,19 @@ function formatDate(date) {
 
 async function loadTrackingHistory(trackingNumber) {
 
-  const timeline =
-    document.getElementById("timeline");
-
+  const timeline = document.getElementById("timeline");
   timeline.replaceChildren();
 
   const loading = document.createElement("p");
   loading.className = "timeline-empty";
   loading.textContent = "Loading tracking history...";
-
   timeline.appendChild(loading);
 
   try {
 
     const { data, error } = await db.rpc(
       "get_tracking_history",
-      {
-        p_tracking_number: trackingNumber
-      }
+      { p_tracking_number: trackingNumber }
     );
 
     if (error) throw error;
@@ -568,7 +492,6 @@ async function loadTrackingHistory(trackingNumber) {
     timeline.replaceChildren();
 
     if (!data || data.length === 0) {
-
       const empty = document.createElement("p");
       empty.className = "timeline-empty";
       empty.textContent =
@@ -576,7 +499,6 @@ async function loadTrackingHistory(trackingNumber) {
 
       timeline.appendChild(empty);
       return;
-
     }
 
     data.forEach(function(item) {
@@ -606,13 +528,11 @@ async function loadTrackingHistory(trackingNumber) {
       entry.appendChild(date);
 
       timeline.appendChild(entry);
-
     });
 
   } catch (error) {
 
     console.error("History error:", error);
-
     timeline.replaceChildren();
 
     const message = document.createElement("p");
@@ -621,14 +541,12 @@ async function loadTrackingHistory(trackingNumber) {
       "Tracking history is temporarily unavailable.";
 
     timeline.appendChild(message);
-
   }
-
 }
 
 
 // ==================================
-// CUSTOMER TRACKING
+// CUSTOMER TRACKING WITH FULL DETAILS
 // ==================================
 
 document.getElementById("trackingForm")
@@ -636,17 +554,14 @@ document.getElementById("trackingForm")
 
   event.preventDefault();
 
-  const id =
-    document.getElementById("trackingId")
-    .value.trim();
-
-  const result =
-    document.getElementById("result");
-
-  const button =
-    document.getElementById("trackButton");
+  const id = document.getElementById("trackingId").value.trim();
+  const result = document.getElementById("result");
+  const button = document.getElementById("trackButton");
+  const customerDetails =
+    document.getElementById("publicCustomerDetails");
 
   result.style.display = "block";
+  customerDetails.hidden = true;
 
   button.disabled = true;
   button.textContent = "SEARCHING...";
@@ -659,15 +574,16 @@ document.getElementById("trackingForm")
   try {
 
     const { data, error } = await db.rpc(
-      "track_shipment",
-      {
-        p_tracking_number: id
-      }
+      "track_shipment_full",
+      { p_tracking_number: id }
     );
 
     if (error) throw error;
 
-    if (!data) {
+    // RETURNS TABLE functions return an array.
+    const shipment = Array.isArray(data) ? data[0] : data;
+
+    if (!shipment) {
 
       document.getElementById("number").textContent = id;
       document.getElementById("originResult").textContent = "-";
@@ -678,29 +594,46 @@ document.getElementById("trackingForm")
       document.getElementById("status").textContent =
         "Tracking number not found.";
 
-      return;
+      document.getElementById("timeline").textContent = "";
 
+      return;
     }
 
     document.getElementById("number").textContent =
-      data.tracking_number;
+      shipment.tracking_number || "Not available";
 
     document.getElementById("originResult").textContent =
-      data.origin;
+      shipment.origin || "Not available";
 
     document.getElementById("destinationResult").textContent =
-      data.destination;
+      shipment.destination || "Not available";
 
     document.getElementById("status").textContent =
-      "Shipment status: " + data.status;
+      "Shipment status: " + (shipment.status || "Not available");
 
     document.getElementById("locationResult").textContent =
-      data.current_location || "No location update available";
+      shipment.current_location || "No location update available";
 
     document.getElementById("updatedResult").textContent =
-      formatDate(data.updated_at);
+      formatDate(shipment.updated_at);
 
-    await loadTrackingHistory(data.tracking_number);
+    // DISPLAY CUSTOMER DETAILS
+
+    document.getElementById("publicName").textContent =
+      shipment.customer_name || "Not provided";
+
+    document.getElementById("publicEmail").textContent =
+      shipment.customer_email || "Not provided";
+
+    document.getElementById("publicPhone").textContent =
+      shipment.customer_phone || "Not provided";
+
+    document.getElementById("publicAddress").textContent =
+      shipment.delivery_address || "Not provided";
+
+    customerDetails.hidden = false;
+
+    await loadTrackingHistory(shipment.tracking_number);
 
   } catch (error) {
 
@@ -713,9 +646,7 @@ document.getElementById("trackingForm")
 
     button.disabled = false;
     button.textContent = "TRACK SHIPMENT";
-
   }
-
 });
 
 
@@ -723,18 +654,14 @@ document.getElementById("trackingForm")
 // ADMINISTRATOR LOGIN
 // ==================================
 
-const loginForm =
-document.getElementById("adminLogin");
-
-const dashboard =
-document.getElementById("adminDashboard");
+const loginForm = document.getElementById("adminLogin");
+const dashboard = document.getElementById("adminDashboard");
 
 async function checkLogin() {
 
   try {
 
-    const { data, error } =
-      await db.auth.getSession();
+    const { data, error } = await db.auth.getSession();
 
     if (error) throw error;
 
@@ -752,9 +679,7 @@ async function checkLogin() {
       "Unable to check administrator session.",
       "error"
     );
-
   }
-
 }
 
 
@@ -762,25 +687,19 @@ loginForm.addEventListener("submit", async function(event) {
 
   event.preventDefault();
 
-  const button =
-    document.getElementById("loginButton");
-
-  const email =
-    document.getElementById("adminEmail").value.trim();
-
-  const password =
-    document.getElementById("adminPassword").value;
+  const button = document.getElementById("loginButton");
+  const email = document.getElementById("adminEmail").value.trim();
+  const password = document.getElementById("adminPassword").value;
 
   button.disabled = true;
   button.textContent = "SIGNING IN...";
 
   try {
 
-    const { error } =
-      await db.auth.signInWithPassword({
-        email: email,
-        password: password
-      });
+    const { error } = await db.auth.signInWithPassword({
+      email: email,
+      password: password
+    });
 
     if (error) throw error;
 
@@ -809,9 +728,7 @@ loginForm.addEventListener("submit", async function(event) {
 
     button.disabled = false;
     button.textContent = "ADMIN SIGN IN";
-
   }
-
 });
 
 
@@ -824,8 +741,7 @@ document.getElementById("createShipment")
 
   event.preventDefault();
 
-  const button =
-    document.getElementById("createButton");
+  const button = document.getElementById("createButton");
 
   button.disabled = true;
   button.textContent = "CREATING...";
@@ -860,7 +776,6 @@ document.getElementById("createShipment")
 
       destination:
         document.getElementById("destination").value.trim()
-
     };
 
     const { data, error } = await db
@@ -881,11 +796,8 @@ document.getElementById("createShipment")
 
     document.getElementById("createShipment").reset();
 
-    document.getElementById("origin").value =
-      "United Kingdom";
-
-    document.getElementById("destination").value =
-      "South Africa";
+    document.getElementById("origin").value = "United Kingdom";
+    document.getElementById("destination").value = "South Africa";
 
   } catch (error) {
 
@@ -901,9 +813,7 @@ document.getElementById("createShipment")
 
     button.disabled = false;
     button.textContent = "CREATE SHIPMENT";
-
   }
-
 });
 
 
@@ -917,19 +827,14 @@ document.getElementById("customerSearchForm")
 
   event.preventDefault();
 
-  const button =
-    document.getElementById("customerSearchButton");
-
+  const button = document.getElementById("customerSearchButton");
   const tracking =
-    document.getElementById("customerSearchId")
-    .value.trim();
+    document.getElementById("customerSearchId").value.trim();
 
-  const details =
-    document.getElementById("customerDetails");
+  const details = document.getElementById("customerDetails");
 
   button.disabled = true;
   button.textContent = "SEARCHING...";
-
   details.hidden = true;
 
   try {
@@ -1000,9 +905,7 @@ document.getElementById("customerSearchForm")
 
     button.disabled = false;
     button.textContent = "SEARCH CUSTOMER";
-
   }
-
 });
 
 
@@ -1015,8 +918,7 @@ document.getElementById("updateShipment")
 
   event.preventDefault();
 
-  const button =
-    document.getElementById("updateButton");
+  const button = document.getElementById("updateButton");
 
   button.disabled = true;
   button.textContent = "UPDATING...";
@@ -1033,8 +935,7 @@ document.getElementById("updateShipment")
     }
 
     const tracking =
-      document.getElementById("updateTracking")
-      .value.trim();
+      document.getElementById("updateTracking").value.trim();
 
     const updateData = {
       status: document.getElementById("newStatus").value
@@ -1081,9 +982,7 @@ document.getElementById("updateShipment")
 
     button.disabled = false;
     button.textContent = "UPDATE SHIPMENT";
-
   }
-
 });
 
 
@@ -1098,14 +997,8 @@ document.getElementById("adminLogout")
 
   if (error) {
 
-    showMessage(
-      "adminMessage",
-      error.message,
-      "error"
-    );
-
+    showMessage("adminMessage", error.message, "error");
     return;
-
   }
 
   dashboard.hidden = true;
@@ -1118,7 +1011,6 @@ document.getElementById("adminLogout")
     "You have signed out successfully.",
     "success"
   );
-
 });
 
 
@@ -1138,10 +1030,8 @@ db.auth.onAuthStateChange(function(event, session) {
   if (!loggedIn) {
     document.getElementById("customerDetails").hidden = true;
   }
-
 });
 
 </script>
-
 </body>
 </html>
