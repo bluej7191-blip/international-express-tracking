@@ -8,9 +8,7 @@
 <title>International Express | Shipment Tracking</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -31,9 +29,7 @@ header {
   font-weight: bold;
 }
 
-header p {
-  color: #dce8f5;
-}
+header p { color: #dce8f5; }
 
 main {
   max-width: 700px;
@@ -49,9 +45,7 @@ main {
   box-shadow: 0 4px 18px #0001;
 }
 
-h2 {
-  color: #102c50;
-}
+h2, h3 { color: #102c50; }
 
 input, select {
   width: 100%;
@@ -75,9 +69,7 @@ button {
   cursor: pointer;
 }
 
-button:disabled {
-  opacity: 0.6;
-}
+button:disabled { opacity: 0.6; }
 
 .dark-button {
   background: #102c50;
@@ -121,6 +113,65 @@ button:disabled {
   font-size: 13px;
 }
 
+/* TRACKING TIMELINE */
+
+.timeline-section {
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid #e1e6ed;
+}
+
+.timeline {
+  margin-top: 20px;
+  padding-left: 8px;
+}
+
+.timeline-item {
+  position: relative;
+  padding: 0 0 25px 28px;
+  border-left: 2px solid #d7e0eb;
+  margin-left: 8px;
+}
+
+.timeline-item:last-child {
+  border-left: 2px solid transparent;
+  padding-bottom: 0;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -8px;
+  top: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #e4a629;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 1px #e4a629;
+}
+
+.timeline-title {
+  font-weight: bold;
+  color: #102c50;
+  margin-bottom: 6px;
+}
+
+.timeline-location {
+  font-size: 14px;
+  color: #52657a;
+  margin-bottom: 5px;
+}
+
+.timeline-date {
+  font-size: 12px;
+  color: #8793a2;
+}
+
+.timeline-empty {
+  color: #68788b;
+  font-size: 14px;
+}
+
 footer {
   text-align: center;
   padding: 25px;
@@ -135,7 +186,6 @@ footer {
 <header>
   <div class="logo">INTERNATIONAL EXPRESS</div>
   <p>Reliable Shipment Tracking</p>
-  <p>United Kingdom → South Africa</p>
 </header>
 
 <main>
@@ -182,6 +232,22 @@ TRACK SHIPMENT
 
 <p><strong>Last update:</strong>
 <span id="updatedResult"></span></p>
+
+<div class="timeline-section">
+
+<h3>Shipment Tracking History</h3>
+
+<p class="small">
+Follow the recorded progress of your shipment.
+</p>
+
+<div id="timeline" class="timeline">
+<p class="timeline-empty">
+Enter your tracking number to view shipment history.
+</p>
+</div>
+
+</div>
 
 </div>
 
@@ -270,7 +336,6 @@ CREATE SHIPMENT
 >
 
 <select id="newStatus">
-
 <option>Shipment registered</option>
 <option>Collected</option>
 <option>In transit</option>
@@ -278,7 +343,6 @@ CREATE SHIPMENT
 <option>Out for delivery</option>
 <option>Delivered</option>
 <option>Delayed</option>
-
 </select>
 
 <input
@@ -343,8 +407,102 @@ function showMessage(id, message, type) {
   element.className = "message " + type;
 }
 
-function hideMessage(id) {
-  document.getElementById(id).hidden = true;
+function formatDate(date) {
+  if (!date) return "Not available";
+
+  const parsed = new Date(date);
+
+  if (isNaN(parsed.getTime())) return "Not available";
+
+  return parsed.toLocaleString();
+}
+
+
+// ==================================
+// TRACKING HISTORY DISPLAY
+// ==================================
+
+async function loadTrackingHistory(trackingNumber) {
+
+  const timeline = document.getElementById("timeline");
+
+  timeline.replaceChildren();
+
+  const loading = document.createElement("p");
+  loading.className = "timeline-empty";
+  loading.textContent = "Loading tracking history...";
+
+  timeline.appendChild(loading);
+
+  try {
+
+    const { data, error } = await db.rpc(
+      "get_tracking_history",
+      {
+        p_tracking_number: trackingNumber
+      }
+    );
+
+    if (error) throw error;
+
+    timeline.replaceChildren();
+
+    if (!data || data.length === 0) {
+
+      const empty = document.createElement("p");
+      empty.className = "timeline-empty";
+      empty.textContent =
+        "No tracking history has been recorded yet.";
+
+      timeline.appendChild(empty);
+      return;
+    }
+
+    data.forEach(function(item) {
+
+      const entry = document.createElement("div");
+      entry.className = "timeline-item";
+
+      const dot = document.createElement("div");
+      dot.className = "timeline-dot";
+
+      const title = document.createElement("div");
+      title.className = "timeline-title";
+      title.textContent = item.status || "Status updated";
+
+      const location = document.createElement("div");
+      location.className = "timeline-location";
+      location.textContent =
+        "Location: " + (item.location || "Not reported");
+
+      const date = document.createElement("div");
+      date.className = "timeline-date";
+      date.textContent = formatDate(item.updated_at);
+
+      entry.appendChild(dot);
+      entry.appendChild(title);
+      entry.appendChild(location);
+      entry.appendChild(date);
+
+      timeline.appendChild(entry);
+
+    });
+
+  } catch (error) {
+
+    console.error("History error:", error);
+
+    timeline.replaceChildren();
+
+    const message = document.createElement("p");
+    message.className = "timeline-empty";
+    message.textContent =
+      "Tracking history is temporarily unavailable.";
+
+    timeline.appendChild(message);
+
+  }
+
 }
 
 
@@ -364,25 +522,37 @@ document.getElementById("trackingForm")
   const button = document.getElementById("trackButton");
 
   result.style.display = "block";
+
   button.disabled = true;
   button.textContent = "SEARCHING...";
 
   document.getElementById("status").textContent =
     "Searching for shipment...";
 
+  document.getElementById("timeline").textContent = "";
+
   try {
 
     const { data, error } = await db.rpc(
       "track_shipment",
-      { p_tracking_number: id }
+      {
+        p_tracking_number: id
+      }
     );
 
     if (error) throw error;
 
     if (!data) {
+
       document.getElementById("number").textContent = id;
+      document.getElementById("originResult").textContent = "-";
+      document.getElementById("destinationResult").textContent = "-";
+      document.getElementById("locationResult").textContent = "-";
+      document.getElementById("updatedResult").textContent = "-";
+
       document.getElementById("status").textContent =
         "Tracking number not found.";
+
       return;
     }
 
@@ -402,9 +572,9 @@ document.getElementById("trackingForm")
       data.current_location || "No location update available";
 
     document.getElementById("updatedResult").textContent =
-      data.updated_at
-      ? new Date(data.updated_at).toLocaleString()
-      : "Not available";
+      formatDate(data.updated_at);
+
+    await loadTrackingHistory(data.tracking_number);
 
   } catch (error) {
 
@@ -478,7 +648,7 @@ loginForm.addEventListener("submit", async function(event) {
 
   try {
 
-    const { data, error } =
+    const { error } =
       await db.auth.signInWithPassword({
         email: email,
         password: password
@@ -545,8 +715,8 @@ document.getElementById("createShipment")
     const { data, error } = await db
       .from("shipments")
       .insert({
-        origin: document.getElementById("origin").value,
-        destination: document.getElementById("destination").value
+        origin: document.getElementById("origin").value.trim(),
+        destination: document.getElementById("destination").value.trim()
       })
       .select("tracking_number")
       .single();
@@ -609,13 +779,20 @@ document.getElementById("updateShipment")
       document.getElementById("updateTracking")
       .value.trim();
 
+    const updateData = {
+      status: document.getElementById("newStatus").value
+    };
+
+    const location =
+      document.getElementById("newLocation").value.trim();
+
+    if (location) {
+      updateData.current_location = location;
+    }
+
     const { data, error } = await db
       .from("shipments")
-      .update({
-        status: document.getElementById("newStatus").value,
-        current_location:
-          document.getElementById("newLocation").value
-      })
+      .update(updateData)
       .eq("tracking_number", tracking)
       .select("tracking_number");
 
@@ -627,9 +804,11 @@ document.getElementById("updateShipment")
 
     showMessage(
       "updateMessage",
-      "Shipment updated successfully.",
+      "Shipment updated successfully. Tracking history recorded.",
       "success"
     );
+
+    document.getElementById("newLocation").value = "";
 
   } catch (error) {
 
