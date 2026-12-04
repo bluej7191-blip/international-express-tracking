@@ -153,23 +153,52 @@ footer {
   © 2026 International Express. All rights reserved.
 </footer>
 
-<script>
-document.getElementById("trackingForm")
-.addEventListener("submit", function(event) {
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+<script>
+const SUPABASE_URL = "https://rqgntklmtomepbzlnhgd.supabase.co/rest/v1/";
+const SUPABASE_KEY = "sb_publishable_U8RqXeByClpV6-afbMDl9A_foZW9arP";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+document.getElementById("trackingForm")
+.addEventListener("submit", async function(event) {
   event.preventDefault();
 
-  const id = document.getElementById("trackingId")
-    .value.trim();
+  const id = document.getElementById("trackingId").value.trim();
+  const result = document.getElementById("result");
+  const status = document.getElementById("status");
 
-  document.getElementById("result").style.display = "block";
+  result.style.display = "block";
+  status.textContent = "Searching for shipment...";
 
-  document.getElementById("number").textContent = id;
+  try {
+    const { data, error } = await supabaseClient.rpc(
+      "track_shipment",
+      { p_tracking_number: id }
+    );
 
-  document.getElementById("status").textContent =
-    id === "UKSA-2026-847291"
-    ? "DEMO RECORD — NOT A LIVE SHIPMENT"
-    : "Tracking record not found. Please check your ID.";
+    if (error) throw error;
+
+    if (!data) {
+      status.textContent = "Tracking number not found.";
+      document.getElementById("number").textContent = id;
+      return;
+    }
+
+    document.getElementById("number").textContent =
+      data.tracking_number;
+
+    status.textContent = "Status: " + data.status;
+
+  } catch (error) {
+    status.textContent =
+      "Unable to retrieve tracking information. Please try again.";
+    console.error(error);
+  }
 
 });
 </script>
