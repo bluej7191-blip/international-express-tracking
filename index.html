@@ -4,23 +4,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>International Express | Tracking</title>
+
+<title>International Express | Shipment Tracking</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  background: #f3f6fa;
+  background: #f2f5f9;
   color: #17243a;
 }
 
 header {
   background: #102c50;
   color: white;
-  padding: 30px 15px;
   text-align: center;
+  padding: 30px 15px;
 }
 
 .logo {
@@ -28,66 +31,101 @@ header {
   font-weight: bold;
 }
 
+header p {
+  color: #dce8f5;
+}
+
 main {
-  max-width: 600px;
-  margin: 35px auto;
+  max-width: 700px;
+  margin: 30px auto;
   padding: 15px;
 }
 
 .panel {
   background: white;
-  padding: 25px;
+  padding: 24px;
+  margin-bottom: 22px;
   border-radius: 12px;
-  box-shadow: 0 5px 20px #0001;
+  box-shadow: 0 4px 18px #0001;
 }
 
-h2 { color: #102c50; }
+h2 {
+  color: #102c50;
+}
 
-input {
+input, select {
   width: 100%;
-  padding: 15px;
-  margin: 12px 0;
-  border: 1px solid #ccc;
+  padding: 14px;
+  margin: 9px 0;
+  border: 1px solid #ccd5df;
   border-radius: 7px;
-  font-size: 16px;
+  font-size: 15px;
 }
 
 button {
   width: 100%;
-  padding: 15px;
+  padding: 14px;
+  margin-top: 10px;
   background: #e4a629;
   color: #102c50;
   border: none;
   border-radius: 7px;
   font-weight: bold;
-  font-size: 16px;
+  font-size: 15px;
+  cursor: pointer;
 }
 
-.result {
-  display: none;
-  margin-top: 25px;
-  border-top: 1px solid #ddd;
-  padding-top: 20px;
+button:disabled {
+  opacity: 0.6;
+}
+
+.dark-button {
+  background: #102c50;
+  color: white;
+}
+
+.message {
+  margin-top: 14px;
+  padding: 10px;
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
+
+.success {
+  background: #e5f6eb;
+  color: #176b37;
+}
+
+.error {
+  background: #ffe9e9;
+  color: #a32626;
 }
 
 .status {
   background: #fff3d7;
-  padding: 13px;
+  padding: 14px;
   border-radius: 7px;
-  color: #78510a;
   font-weight: bold;
+  color: #78510a;
 }
 
-.note {
-  font-size: 13px;
+.result {
+  display: none;
+  margin-top: 22px;
+  border-top: 1px solid #ddd;
+  padding-top: 18px;
+}
+
+.small {
   color: #68788b;
+  font-size: 13px;
 }
 
 footer {
   text-align: center;
   padding: 25px;
-  font-size: 13px;
   color: #718096;
+  font-size: 13px;
 }
 </style>
 </head>
@@ -101,263 +139,566 @@ footer {
 </header>
 
 <main>
-  <div class="panel">
 
-    <h2>Track Your Shipment</h2>
+<!-- CUSTOMER TRACKING -->
 
-    <p>Enter your tracking number below.</p>
+<section class="panel">
 
-    <form id="trackingForm">
-      <input
-        id="trackingId"
-        placeholder="Enter tracking ID"
-        required
-      >
+<h2>Track Your Shipment</h2>
 
-      <button type="submit">
-        TRACK SHIPMENT
-      </button>
-    </form>
+<p>Enter your shipment tracking number.</p>
 
-    <div class="result" id="result">
+<form id="trackingForm">
 
-      <h2>Shipment Information</h2>
+<input
+  id="trackingId"
+  placeholder="Enter tracking ID"
+  required
+>
 
-      <p>
-        <strong>Tracking ID:</strong>
-        <span id="number"></span>
-      </p>
+<button type="submit" id="trackButton">
+TRACK SHIPMENT
+</button>
 
-      <p>
-        <strong>Route:</strong>
-        United Kingdom → South Africa
-      </p>
+</form>
 
-      <p class="status" id="status"></p>
+<div class="result" id="result">
 
-      <p>✓ Tracking reference entered</p>
+<h2>Shipment Information</h2>
 
-      <p class="note">
-        This is a demonstration tracking page.
-        It does not confirm collection, dispatch,
-        delivery or a real parcel location.
-        Live tracking will require a secure shipment
-        database and authorised location updates.
-      </p>
+<p><strong>Tracking ID:</strong>
+<span id="number"></span></p>
 
-    </div>
-  </div>
+<p><strong>Origin:</strong>
+<span id="originResult"></span></p>
+
+<p><strong>Destination:</strong>
+<span id="destinationResult"></span></p>
+
+<p class="status" id="status"></p>
+
+<p><strong>Last reported location:</strong>
+<span id="locationResult"></span></p>
+
+<p><strong>Last update:</strong>
+<span id="updatedResult"></span></p>
+
+</div>
+
+</section>
+
+
+<!-- ADMINISTRATOR LOGIN -->
+
+<section class="panel">
+
+<h2>Administrator Login</h2>
+
+<form id="adminLogin">
+
+<input
+  id="adminEmail"
+  type="email"
+  placeholder="Administrator email"
+  autocomplete="username"
+  required
+>
+
+<input
+  id="adminPassword"
+  type="password"
+  placeholder="Administrator password"
+  autocomplete="current-password"
+  required
+>
+
+<button type="submit" id="loginButton">
+ADMIN SIGN IN
+</button>
+
+</form>
+
+<div id="adminMessage" class="message" hidden></div>
+
+
+<!-- ADMIN DASHBOARD -->
+
+<div id="adminDashboard" hidden>
+
+<hr>
+
+<h2>Shipment Management</h2>
+
+<p>You are signed in as administrator.</p>
+
+<h3>Register New Shipment</h3>
+
+<form id="createShipment">
+
+<input
+  id="origin"
+  value="United Kingdom"
+  placeholder="Origin"
+  required
+>
+
+<input
+  id="destination"
+  value="South Africa"
+  placeholder="Destination"
+  required
+>
+
+<button type="submit" id="createButton">
+CREATE SHIPMENT
+</button>
+
+</form>
+
+<div id="createdMessage" class="message" hidden></div>
+
+<hr>
+
+<h3>Update Shipment</h3>
+
+<form id="updateShipment">
+
+<input
+  id="updateTracking"
+  placeholder="Enter tracking ID"
+  required
+>
+
+<select id="newStatus">
+
+<option>Shipment registered</option>
+<option>Collected</option>
+<option>In transit</option>
+<option>At customs</option>
+<option>Out for delivery</option>
+<option>Delivered</option>
+<option>Delayed</option>
+
+</select>
+
+<input
+  id="newLocation"
+  placeholder="Verified current location"
+>
+
+<button type="submit" id="updateButton">
+UPDATE SHIPMENT
+</button>
+
+</form>
+
+<div id="updateMessage" class="message" hidden></div>
+
+<button type="button" id="adminLogout" class="dark-button">
+SIGN OUT
+</button>
+
+</div>
+
+</section>
+
 </main>
 
-<section class="panel" style="margin-top:25px">
-  <h2>Administrator Login</h2>
-
-  <form id="adminLogin">
-    <input id="adminEmail" type="email"
-      placeholder="Administrator email" required>
-    <input id="adminPassword" type="password"
-      placeholder="Password" required>
-    <button type="submit">ADMIN SIGN IN</button>
-  </form>
-
-  <div id="adminDashboard" hidden>
-    <h2>Shipment Management</h2>
-    <p>Administrator dashboard</p>
-
-    <h3>Register New Shipment</h3>
-    <form id="createShipment">
-      <input id="origin" value="United Kingdom"
-        placeholder="Origin" required>
-      <input id="destination" value="South Africa"
-        placeholder="Destination" required>
-      <button type="submit">CREATE SHIPMENT</button>
-    </form>
-
-    <p id="createdMessage"></p>
-
-    <hr>
-
-    <h3>Update Shipment</h3>
-    <form id="updateShipment">
-      <input id="updateTracking"
-        placeholder="Tracking ID" required>
-
-      <select id="newStatus"
-        style="width:100%;padding:14px;margin:10px 0">
-        <option>Shipment registered</option>
-        <option>Collected</option>
-        <option>In transit</option>
-        <option>At customs</option>
-        <option>Out for delivery</option>
-        <option>Delivered</option>
-        <option>Delayed</option>
-      </select>
-
-      <input id="newLocation"
-        placeholder="Verified current location">
-
-      <button type="submit">UPDATE SHIPMENT</button>
-    </form>
-
-    <p id="updateMessage"></p>
-
-    <button type="button" id="adminLogout"
-      style="background:#102c50;color:white;margin-top:15px">
-      SIGN OUT
-    </button>
-  </div>
-
-  <p id="adminMessage"></p>
-</section>
-  
-
 <footer>
-  © 2026 International Express. All rights reserved.
+© 2026 International Express. All rights reserved.
 </footer>
+
+
+<!-- SUPABASE LIBRARY -->
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-const SUPABASE_URL = "https://rqgntklmtomepbzlnhgd.supabase.co";
-const SUPABASE_KEY = "sb_publishable_U8RqXeByClpV6-afbMDl9A_foZW9arP";
+
+// ==================================
+// SUPABASE CONNECTION
+// ==================================
+
+const SUPABASE_URL =
+"https://rqgntklmtomepbzlnhgd.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_U8RqXeByClpV6-afbMDl9A_foZW9arP";
 
 const db = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
 
-// CUSTOMER TRACKING
-document.getElementById("trackingForm")
-.addEventListener("submit", async (e) => {
-  e.preventDefault();
 
-  const id = document.getElementById("trackingId").value.trim();
-  const result = document.getElementById("result");
-  const status = document.getElementById("status");
+// ==================================
+// HELPER FUNCTIONS
+// ==================================
 
-  result.style.display = "block";
-  status.textContent = "Searching...";
+function showMessage(id, message, type) {
+  const element = document.getElementById(id);
 
-  const { data, error } = await db.rpc("track_shipment", {
-    p_tracking_number: id
-  });
-
-  document.getElementById("number").textContent = id;
-
-  if (error || !data) {
-    status.textContent = "Shipment not found.";
-    return;
-  }
-
-  status.textContent = "Status: " + data.status;
-});
-
-// ADMIN LOGIN
-const loginForm = document.getElementById("adminLogin");
-const dashboard = document.getElementById("adminDashboard");
-const adminMessage = document.getElementById("adminMessage");
-
-async function checkLogin() {
-  const { data } = await db.auth.getSession();
-  const loggedIn = !!data.session;
-
-  dashboard.hidden = !loggedIn;
-  loginForm.hidden = loggedIn;
+  element.hidden = false;
+  element.textContent = message;
+  element.className = "message " + type;
 }
 
-loginForm.addEventListener("submit", async (e) => {
-  e.preventDefault();
+function hideMessage(id) {
+  document.getElementById(id).hidden = true;
+}
 
-  const email = document.getElementById("adminEmail").value;
-  const password = document.getElementById("adminPassword").value;
 
-  const { error } = await db.auth.signInWithPassword({
-    email,
-    password
-  });
+// ==================================
+// CUSTOMER TRACKING
+// ==================================
 
-  if (error) {
-    adminMessage.textContent = "Login failed. Check your details.";
-  } else {
-    adminMessage.textContent = "Administrator signed in.";
-    checkLogin();
+document.getElementById("trackingForm")
+.addEventListener("submit", async function(event) {
+
+  event.preventDefault();
+
+  const id = document.getElementById("trackingId")
+    .value.trim();
+
+  const result = document.getElementById("result");
+  const button = document.getElementById("trackButton");
+
+  result.style.display = "block";
+  button.disabled = true;
+  button.textContent = "SEARCHING...";
+
+  document.getElementById("status").textContent =
+    "Searching for shipment...";
+
+  try {
+
+    const { data, error } = await db.rpc(
+      "track_shipment",
+      { p_tracking_number: id }
+    );
+
+    if (error) throw error;
+
+    if (!data) {
+      document.getElementById("number").textContent = id;
+      document.getElementById("status").textContent =
+        "Tracking number not found.";
+      return;
+    }
+
+    document.getElementById("number").textContent =
+      data.tracking_number;
+
+    document.getElementById("originResult").textContent =
+      data.origin;
+
+    document.getElementById("destinationResult").textContent =
+      data.destination;
+
+    document.getElementById("status").textContent =
+      "Shipment status: " + data.status;
+
+    document.getElementById("locationResult").textContent =
+      data.current_location || "No location update available";
+
+    document.getElementById("updatedResult").textContent =
+      data.updated_at
+      ? new Date(data.updated_at).toLocaleString()
+      : "Not available";
+
+  } catch (error) {
+
+    console.error("Tracking error:", error);
+
+    document.getElementById("status").textContent =
+      "Unable to retrieve tracking information.";
+
+  } finally {
+
+    button.disabled = false;
+    button.textContent = "TRACK SHIPMENT";
+
   }
+
 });
 
+
+// ==================================
+// ADMINISTRATOR LOGIN
+// ==================================
+
+const loginForm =
+document.getElementById("adminLogin");
+
+const dashboard =
+document.getElementById("adminDashboard");
+
+async function checkLogin() {
+
+  try {
+
+    const { data, error } = await db.auth.getSession();
+
+    if (error) throw error;
+
+    const loggedIn = !!data.session;
+
+    dashboard.hidden = !loggedIn;
+    loginForm.hidden = loggedIn;
+
+  } catch (error) {
+
+    console.error("Session error:", error);
+
+    showMessage(
+      "adminMessage",
+      "Unable to check administrator session.",
+      "error"
+    );
+
+  }
+
+}
+
+
+loginForm.addEventListener("submit", async function(event) {
+
+  event.preventDefault();
+
+  const button = document.getElementById("loginButton");
+
+  const email =
+    document.getElementById("adminEmail").value.trim();
+
+  const password =
+    document.getElementById("adminPassword").value;
+
+  button.disabled = true;
+  button.textContent = "SIGNING IN...";
+
+  try {
+
+    const { data, error } =
+      await db.auth.signInWithPassword({
+        email: email,
+        password: password
+      });
+
+    if (error) throw error;
+
+    showMessage(
+      "adminMessage",
+      "Administrator login successful.",
+      "success"
+    );
+
+    dashboard.hidden = false;
+    loginForm.hidden = true;
+
+    document.getElementById("adminPassword").value = "";
+
+  } catch (error) {
+
+    console.error("Login error:", error);
+
+    showMessage(
+      "adminMessage",
+      error.message || "Administrator login failed.",
+      "error"
+    );
+
+  } finally {
+
+    button.disabled = false;
+    button.textContent = "ADMIN SIGN IN";
+
+  }
+
+});
+
+
+// ==================================
 // CREATE SHIPMENT
+// ==================================
+
 document.getElementById("createShipment")
-.addEventListener("submit", async (e) => {
-  e.preventDefault();
+.addEventListener("submit", async function(event) {
 
-  const { data: sessionData } = await db.auth.getSession();
+  event.preventDefault();
 
-  if (!sessionData.session) {
-    return;
+  const button = document.getElementById("createButton");
+
+  button.disabled = true;
+  button.textContent = "CREATING...";
+
+  try {
+
+    const { data: sessionData, error: sessionError } =
+      await db.auth.getSession();
+
+    if (sessionError) throw sessionError;
+
+    if (!sessionData.session) {
+      throw new Error("Please sign in first.");
+    }
+
+    const { data, error } = await db
+      .from("shipments")
+      .insert({
+        origin: document.getElementById("origin").value,
+        destination: document.getElementById("destination").value
+      })
+      .select("tracking_number")
+      .single();
+
+    if (error) throw error;
+
+    showMessage(
+      "createdMessage",
+      "Shipment created successfully. Tracking ID: " +
+      data.tracking_number,
+      "success"
+    );
+
+  } catch (error) {
+
+    console.error("Create shipment error:", error);
+
+    showMessage(
+      "createdMessage",
+      error.message || "Unable to create shipment.",
+      "error"
+    );
+
+  } finally {
+
+    button.disabled = false;
+    button.textContent = "CREATE SHIPMENT";
+
   }
 
-  const { data, error } = await db
-    .from("shipments")
-    .insert({
-      origin: document.getElementById("origin").value,
-      destination: document.getElementById("destination").value
-    })
-    .select("tracking_number")
-    .single();
-
-  const message = document.getElementById("createdMessage");
-
-  if (error) {
-    message.textContent = "Could not create shipment.";
-  } else {
-    message.textContent =
-      "Shipment created. Tracking ID: " + data.tracking_number;
-  }
 });
 
+
+// ==================================
 // UPDATE SHIPMENT
+// ==================================
+
 document.getElementById("updateShipment")
-.addEventListener("submit", async (e) => {
-  e.preventDefault();
+.addEventListener("submit", async function(event) {
 
-  const tracking = document.getElementById("updateTracking").value.trim();
+  event.preventDefault();
 
-  const { data: sessionData } = await db.auth.getSession();
+  const button = document.getElementById("updateButton");
 
-  if (!sessionData.session) {
-    return;
+  button.disabled = true;
+  button.textContent = "UPDATING...";
+
+  try {
+
+    const { data: sessionData, error: sessionError } =
+      await db.auth.getSession();
+
+    if (sessionError) throw sessionError;
+
+    if (!sessionData.session) {
+      throw new Error("Please sign in first.");
+    }
+
+    const tracking =
+      document.getElementById("updateTracking")
+      .value.trim();
+
+    const { data, error } = await db
+      .from("shipments")
+      .update({
+        status: document.getElementById("newStatus").value,
+        current_location:
+          document.getElementById("newLocation").value
+      })
+      .eq("tracking_number", tracking)
+      .select("tracking_number");
+
+    if (error) throw error;
+
+    if (!data || data.length === 0) {
+      throw new Error("Tracking number not found.");
+    }
+
+    showMessage(
+      "updateMessage",
+      "Shipment updated successfully.",
+      "success"
+    );
+
+  } catch (error) {
+
+    console.error("Update shipment error:", error);
+
+    showMessage(
+      "updateMessage",
+      error.message || "Shipment update failed.",
+      "error"
+    );
+
+  } finally {
+
+    button.disabled = false;
+    button.textContent = "UPDATE SHIPMENT";
+
   }
 
-  const { data, error } = await db
-    .from("shipments")
-    .update({
-      status: document.getElementById("newStatus").value,
-      current_location: document.getElementById("newLocation").value
-    })
-    .eq("tracking_number", tracking)
-    .select("tracking_number");
+});
 
-  const message = document.getElementById("updateMessage");
+
+// ==================================
+// ADMINISTRATOR SIGN OUT
+// ==================================
+
+document.getElementById("adminLogout")
+.addEventListener("click", async function() {
+
+  const { error } = await db.auth.signOut();
 
   if (error) {
-    message.textContent = "Update failed.";
-  } else if (!data || data.length === 0) {
-    message.textContent = "Tracking ID not found.";
-  } else {
-    message.textContent = "Shipment updated successfully.";
+
+    showMessage(
+      "adminMessage",
+      error.message,
+      "error"
+    );
+
+    return;
+
   }
+
+  dashboard.hidden = true;
+  loginForm.hidden = false;
+
+  showMessage(
+    "adminMessage",
+    "You have signed out successfully.",
+    "success"
+  );
+
 });
 
-// SIGN OUT
-document.getElementById("adminLogout")
-.addEventListener("click", async () => {
-  await db.auth.signOut();
-  adminMessage.textContent = "You have signed out.";
-  checkLogin();
-});
+
+// ==================================
+// INITIALIZE
+// ==================================
 
 checkLogin();
 
+db.auth.onAuthStateChange(function(event, session) {
+
+  const loggedIn = !!session;
+
+  dashboard.hidden = !loggedIn;
+  loginForm.hidden = loggedIn;
+
 });
+
 </script>
 
 </body>
